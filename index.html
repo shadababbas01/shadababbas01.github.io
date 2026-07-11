@@ -612,7 +612,7 @@ footer{
       <div class="hire-form-head">
         <div class="eyebrow">Let's connect →</div>
         <h3 id="hireTitle">Let's build something useful.</h3>
-        <p>Share the opportunity, product problem, freelance project, or collaboration details. The form prepares a clean message you can send via LinkedIn.</p>
+        <p>Share the opportunity, product problem, freelance project, or collaboration details. On desktop, this opens a pre-filled Gmail compose window. On mobile, it opens your email app with everything pre-filled.</p>
       </div>
 
       <form id="hireForm">
@@ -642,15 +642,9 @@ footer{
           <textarea id="hireMessage" name="message" placeholder="What's on your mind?" required></textarea>
         </div>
         <button type="submit" class="btn primary hire-submit">Send message</button>
-        <div class="hire-form-note">No backend is attached here; the message is copied and LinkedIn opens for sending.</div>
+        <div class="hire-form-note">Desktop opens a pre-filled Gmail email draft. Mobile opens your email app with pre-filled details. Your email is included as the reply-to address.</div>
         <div class="form-status" id="hireStatus" role="status" aria-live="polite"></div>
       </form>
-
-      <div class="schedule-card">
-        <div class="schedule-top"><b>Schedule a call</b><span>book a slot →</span></div>
-        <div class="schedule-pills"><span>◷ 15 min</span><span>▣ Google Meet</span><span>▤ freelance · collab · product</span></div>
-        <a class="btn book-call" href="https://www.linkedin.com/in/shadababbas/" target="_blank" rel="noopener">Book a call ↗</a>
-      </div>
     </div>
   </section>
 </div>
@@ -1021,29 +1015,79 @@ document.addEventListener('keydown', event => {
   if(event.key === 'Escape' && hireModal.classList.contains('open')) closeHireModal();
 });
 
-hireForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  const form = new FormData(hireForm);
-  const message = [
-    'Hire enquiry for Shadab Abbas',
+function buildEmailContent(name, email, reason, userMessage){
+  const recipient = 'shadababbas.25@gmail.com';
+  const subject = `Portfolio enquiry from ${name} — ${reason}`;
+  const body = [
+    'Hi Shadab,',
     '',
-    `Name: ${form.get('name')}`,
-    `Email: ${form.get('email')}`,
-    `Reason: ${form.get('reason')}`,
+    userMessage,
     '',
-    'Message:',
-    form.get('message')
+    '—',
+    `Name: ${name}`,
+    `Reply email: ${email}`,
+    `Reason: ${reason}`,
+    'Source: Portfolio website'
   ].join('\n');
 
-  try{
-    await navigator.clipboard.writeText(message);
-    hireStatus.textContent = 'Message copied. Opening LinkedIn so you can send it.';
-  }catch(error){
-    hireStatus.textContent = 'Message prepared. LinkedIn is opening now.';
+  return { recipient, subject, body };
+}
+
+function buildMailtoUrl(name, email, reason, userMessage){
+  const { recipient, subject, body } = buildEmailContent(name, email, reason, userMessage);
+  return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function buildGmailComposeUrl(name, email, reason, userMessage){
+  const { recipient, subject, body } = buildEmailContent(name, email, reason, userMessage);
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: recipient,
+    su: subject,
+    body
+  });
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
+function isMobileDevice(){
+  return /Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+}
+
+hireForm.addEventListener('submit', event => {
+  event.preventDefault();
+
+  const form = new FormData(hireForm);
+  const name = String(form.get('name') || '').trim();
+  const email = String(form.get('email') || '').trim();
+  const reason = String(form.get('reason') || '').trim();
+  const userMessage = String(form.get('message') || '').trim();
+  const submitBtn = hireForm.querySelector('.hire-submit');
+
+  if(!name || !email || !reason || !userMessage){
+    hireStatus.textContent = 'Please complete all fields before sending.';
+    return;
   }
+
+  if(submitBtn) submitBtn.disabled = true;
+
+  const mailtoUrl = buildMailtoUrl(name, email, reason, userMessage);
+  const gmailUrl = buildGmailComposeUrl(name, email, reason, userMessage);
+
+  if(isMobileDevice()){
+    hireStatus.textContent = 'Opening your email app with the message prepared...';
+    window.location.href = mailtoUrl;
+  }else{
+    hireStatus.textContent = 'Opening a pre-filled Gmail draft. Please review and press Send.';
+    const opened = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    if(!opened){
+      window.location.href = mailtoUrl;
+    }
+  }
+
   setTimeout(() => {
-    window.open('https://www.linkedin.com/in/shadababbas/', '_blank', 'noopener');
-  }, 500);
+    if(submitBtn) submitBtn.disabled = false;
+  }, 1200);
 });
 
 </script>
