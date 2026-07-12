@@ -279,6 +279,70 @@ nav{
 }
 .education-side b{display:block;color:var(--gold);font-family:var(--mono);font-size:.86rem}
 .education-side span{color:var(--muted);font-family:var(--mono);font-size:.68rem}
+
+.resume-shell{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:1.1rem;
+  align-items:stretch;
+}
+.resume-card{
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--radius);
+  border:1px solid rgba(120,168,255,.20);
+  background:
+    radial-gradient(circle at 10% 0%,rgba(120,168,255,.16),transparent 18rem),
+    radial-gradient(circle at 90% 10%,rgba(124,255,178,.10),transparent 18rem),
+    linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.032));
+  box-shadow:0 26px 86px rgba(0,0,0,.22);
+  padding:1.35rem;
+}
+.resume-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.05),transparent);
+  transform:translateX(-70%);
+  transition:transform .65s ease;
+  pointer-events:none;
+}
+.resume-card:hover::before{transform:translateX(70%)}
+.resume-card>*{position:relative}
+.resume-card h3{color:var(--text-strong);font-size:1.55rem;line-height:1.14;letter-spacing:-.05em;margin-bottom:.7rem}
+.resume-card p{color:#AEB9CD;font-size:.94rem;max-width:720px}
+.resume-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}
+.resume-preview{
+  cursor:pointer;
+  border-radius:var(--radius);
+  border:1px solid var(--border-soft);
+  background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.03));
+  padding:1.25rem;
+}
+.resume-preview h4{color:var(--text-strong);font-size:1.02rem;letter-spacing:-.025em;margin-bottom:.8rem}
+.resume-lines{display:grid;gap:.62rem}
+.resume-line{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:.72rem .82rem;
+  border-radius:16px;
+  background:rgba(0,0,0,.16);
+  border:1px solid rgba(255,255,255,.07);
+}
+.resume-line b{color:#B9C3D6;font-size:.84rem}
+.resume-line span{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-align:right}
+.resume-mini-note{
+  margin-top:1rem;
+  padding:.85rem 1rem;
+  border-radius:18px;
+  background:rgba(124,255,178,.055);
+  border:1px solid rgba(124,255,178,.12);
+  color:#B4BED2;
+  font-size:.85rem;
+}
+
 .section{
   position:relative;
   padding:5.2rem 0;
@@ -415,6 +479,103 @@ nav{
 .contact-link b{color:var(--text-strong)}
 .contact-link span{font-family:var(--mono);font-size:.77rem;color:var(--muted)}
 
+
+/* RECRUITER IMPRESSION LAYER */
+.magnetic-btn{position:relative;overflow:hidden}
+.magnetic-btn::after{
+  content:"";position:absolute;inset:auto auto -35% -25%;width:90px;height:90px;
+  background:radial-gradient(circle,rgba(124,255,178,.24),transparent 66%);
+  transition:transform .35s ease;pointer-events:none;
+}
+.magnetic-btn:hover::after{transform:translate(90px,-38px)}
+.recruiter-fit{border-top:0;padding-top:3.6rem}
+.recruiter-fit::before{
+  content:"";position:absolute;left:50%;top:1.4rem;transform:translateX(-50%);
+  width:min(880px,calc(100% - 40px));height:1px;
+  background:linear-gradient(90deg,transparent,rgba(124,255,178,.45),rgba(120,168,255,.32),transparent);
+}
+.fit-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:1.1rem;align-items:stretch}
+.fit-panel,.fit-result,.proof-panel{
+  position:relative;overflow:hidden;border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+  border:1px solid var(--border-soft);box-shadow:0 28px 90px rgba(0,0,0,.20);
+}
+.fit-panel::before,.fit-result::before,.proof-panel::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 20% 0%,rgba(124,255,178,.14),transparent 20rem);
+  pointer-events:none;
+}
+.fit-panel-inner,.fit-result-inner,.proof-panel-inner{position:relative;padding:1.35rem}
+.fit-selector{display:grid;gap:.7rem;margin-top:1rem}
+.fit-choice{
+  width:100%;text-align:left;border:1px solid rgba(255,255,255,.10);outline:0;cursor:pointer;
+  background:rgba(255,255,255,.045);color:var(--text);border-radius:20px;padding:1rem;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;
+  transition:transform .22s ease,border-color .22s ease,background .22s ease;
+}
+.fit-choice:hover{transform:translateX(4px);border-color:rgba(124,255,178,.26);background:rgba(124,255,178,.065)}
+.fit-choice.active{border-color:rgba(124,255,178,.48);background:linear-gradient(135deg,rgba(124,255,178,.15),rgba(120,168,255,.06))}
+.fit-choice b{display:block;color:var(--text-strong);font-size:.98rem;letter-spacing:-.025em;margin-bottom:.18rem}
+.fit-choice small{display:block;color:var(--muted);font-size:.78rem;line-height:1.4}
+.fit-choice span{font-family:var(--mono);color:var(--accent);font-size:.8rem;white-space:nowrap;margin-top:.1rem}
+.fit-result{background:linear-gradient(135deg,rgba(124,255,178,.105),rgba(120,168,255,.055),rgba(255,255,255,.035))}
+.fit-result h3{color:var(--text-strong);font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.04;letter-spacing:-.06em;margin-bottom:.8rem}
+.fit-result p{color:#AEB9CD;font-size:.96rem;margin-bottom:1rem;max-width:690px}
+.fit-points{display:grid;gap:.62rem;margin:1rem 0 1.1rem;list-style:none}
+.fit-points li{position:relative;padding-left:1.45rem;color:#C3CEE0;font-size:.9rem}
+.fit-points li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
+.fit-tagline{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.48rem .72rem;border-radius:999px;
+  border:1px solid rgba(124,255,178,.20);background:rgba(124,255,178,.07);
+  color:var(--accent);font-family:var(--mono);font-size:.72rem;margin-bottom:1rem;
+}
+.fit-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1rem}
+.proof-item{
+  padding:1.05rem;border-radius:22px;background:rgba(255,255,255,.045);border:1px solid var(--border-soft);
+}
+.proof-item strong{display:block;color:var(--text-strong);font-size:1.5rem;letter-spacing:-.055em;line-height:1}
+.proof-item span{display:block;margin-top:.42rem;color:var(--muted);font-family:var(--mono);font-size:.68rem;line-height:1.35}
+.recruiter-strip{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-top:1.05rem;
+}
+.strip-item{
+  padding:.85rem;border-radius:18px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.075);
+  color:#B6C0D2;font-size:.82rem;text-align:center;
+}
+.strip-item b{display:block;color:var(--text-strong);font-size:.84rem;margin-bottom:.12rem}
+.instant-proof{margin-top:1.1rem}
+.instant-proof .proof-panel-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.instant-proof p{color:#AEB9CD;max-width:680px;font-size:.94rem}
+.instant-proof b{color:var(--text-strong)}
+.toast-copy{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);
+  z-index:240;opacity:0;pointer-events:none;
+  padding:.86rem 1rem;border-radius:999px;background:rgba(9,12,19,.92);
+  border:1px solid rgba(124,255,178,.28);color:var(--text-strong);
+  box-shadow:0 18px 60px rgba(0,0,0,.38);font-weight:800;font-size:.86rem;
+  transition:opacity .22s ease,transform .22s ease;
+}
+.toast-copy.show{opacity:1;transform:translate(-50%,0)}
+.float-hire{
+  position:fixed;right:18px;bottom:18px;z-index:90;
+  display:inline-flex;align-items:center;gap:.55rem;padding:.82rem 1rem;border-radius:999px;
+  background:linear-gradient(135deg,var(--accent),#B8FFD0);color:#07110B;
+  border:0;box-shadow:0 18px 60px rgba(124,255,178,.20);font-weight:900;cursor:pointer;
+}
+.float-hire span{width:8px;height:8px;border-radius:50%;background:#07110B;box-shadow:0 0 0 6px rgba(7,17,11,.10)}
+@media(max-width:920px){
+  .fit-layout{grid-template-columns:1fr}
+  .proof-grid{grid-template-columns:repeat(2,1fr)}
+  .recruiter-strip{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:680px){
+  .proof-grid,.recruiter-strip{grid-template-columns:1fr}
+  .fit-choice{display:block}
+  .fit-choice span{display:block;margin-top:.5rem}
+  .float-hire{right:14px;left:14px;justify-content:center}
+}
+
 /* HIRE MODAL */
 .hire-modal{
   position:fixed;inset:0;z-index:200;
@@ -502,19 +663,6 @@ nav{
 }
 .hire-submit{width:100%;border:0;cursor:pointer;margin-top:.25rem}
 .hire-form-note{margin-top:.65rem;color:var(--faint);font-family:var(--mono);font-size:.7rem;text-align:center}
-.schedule-card{
-  margin-top:1rem;padding:1.05rem;border-radius:22px;
-  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);
-}
-.schedule-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.8rem}
-.schedule-top b{color:var(--text-strong);font-size:1rem}
-.schedule-top span{font-family:var(--mono);font-size:.72rem;color:var(--accent)}
-.schedule-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.85rem}
-.schedule-pills span{
-  padding:.36rem .56rem;border-radius:999px;background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:.68rem;color:#AEB9CD;
-}
-.book-call{width:100%;min-height:44px;border-radius:999px;background:rgba(255,255,255,.08)}
 .form-status{margin-top:.7rem;min-height:1.2rem;color:var(--accent);font-size:.82rem;font-weight:750}
 body.modal-open{overflow:hidden}
 @media(max-width:860px){
@@ -534,7 +682,7 @@ footer{
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.visible{opacity:1;transform:none}
 @media(max-width:920px){
-  .hero-shell,.skills-wrap,.contact-shell{grid-template-columns:1fr}
+  .hero-shell,.skills-wrap,.contact-shell,.resume-shell{grid-template-columns:1fr}
   .hero-meta{grid-template-columns:repeat(2,1fr)}
   .grid-2,.grid-3{grid-template-columns:1fr}
   .section-head{display:block}
@@ -574,9 +722,11 @@ footer{
     </a>
     <ul class="nav-links" aria-label="Primary navigation">
       <li><a href="#work">Work</a></li>
+      <li><a href="#hire-fit">Hire Fit</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#stack">Stack</a></li>
+      <li><a href="Shadab_Abbas_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button type="button" class="nav-cta hire-trigger"><span>●</span> Hire me ↗</button>
@@ -666,7 +816,10 @@ footer{
         </p>
         <div class="hero-actions">
           <button type="button" class="btn primary hire-trigger">Hire me →</button>
+          <a href="#hire-fit" class="btn magnetic-btn">Recruiter mode</a>
+          <button type="button" class="btn copy-email" data-email="shadababbas.25@gmail.com">Copy email</button>
           <a href="#work" class="btn">View real projects</a>
+          <a href="Shadab_Abbas_Resume.pdf" target="_blank" rel="noopener" class="btn">Resume PDF</a>
           <a href="https://github.com/shadababbas01" target="_blank" rel="noopener" class="btn">GitHub</a>
           <a href="https://www.linkedin.com/in/shadababbas/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
         </div>
@@ -705,11 +858,87 @@ footer{
               <div class="signal-card"><b>MVVM</b><span>architecture</span></div>
               <div class="signal-card"><b>Jitsi</b><span>calling stack</span></div>
               <div class="signal-card"><b>XMPP</b><span>messaging</span></div>
-              <div class="signal-card"><b>IIT-D</b><span>B.Tech</span></div>
+              <div class="signal-card"><b>IIT Delhi</b><span>B.Tech</span></div>
             </div>
           </div>
         </div>
       </aside>
+    </div>
+  </section>
+
+
+
+  <section class="section reveal recruiter-fit" id="hire-fit">
+    <div class="page">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Recruiter quick view</div>
+          <h2 class="section-title">Choose what you are hiring for. I will show the strongest fit instantly.</h2>
+        </div>
+        <p class="section-sub">This section is designed for busy recruiters and founders: one click, clear role fit, visible proof, and a direct hiring action.</p>
+      </div>
+
+      <div class="fit-layout">
+        <article class="fit-panel">
+          <div class="fit-panel-inner">
+            <div class="badge">interactive role match</div>
+            <div class="fit-selector" aria-label="Recruiter role fit selector">
+              <button type="button" class="fit-choice active" data-fit="android">
+                <div><b>Android product engineer</b><small>Native app screens, APIs, releases, maintainability.</small></div><span>best fit</span>
+              </button>
+              <button type="button" class="fit-choice" data-fit="realtime">
+                <div><b>Realtime communication app</b><small>Calling, chat, Jitsi, XMPP, FCM, lifecycle recovery.</small></div><span>deep work</span>
+              </button>
+              <button type="button" class="fit-choice" data-fit="rescue">
+                <div><b>Production bug rescue</b><small>Crashes, latency, flaky flows, evidence-based debugging.</small></div><span>practical</span>
+              </button>
+              <button type="button" class="fit-choice" data-fit="healthcare">
+                <div><b>Healthcare / device-facing app</b><small>Agatsa experience, reports, device flows, reliability mindset.</small></div><span>domain</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="fit-result" aria-live="polite">
+          <div class="fit-result-inner">
+            <div class="fit-tagline" id="fitTagline">Role fit · Android product engineering</div>
+            <h3 id="fitTitle">Hire me when your Android app needs ownership, not just code.</h3>
+            <p id="fitBody">I can take a feature from UI to API integration, handle edge cases, stabilize the flow, test it, document evidence, and push it toward release.</p>
+            <ul class="fit-points" id="fitPoints">
+              <li>Production Android experience across Sysmind, Agatsa, and Varshyl.</li>
+              <li>Strong Java/Kotlin/XML foundation with practical architecture sense.</li>
+              <li>IIT Delhi background gives a strong problem-solving signal without making the work feel academic.</li>
+            </ul>
+            <div class="fit-actions">
+              <button type="button" class="btn primary hire-trigger">Start hiring conversation →</button>
+              <button type="button" class="btn copy-email" data-email="shadababbas.25@gmail.com">Copy email</button>
+              <a class="btn" href="#work">See proof</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="proof-grid" aria-label="Recruiter proof points">
+        <div class="proof-item"><strong data-count="4">4+</strong><span>years Android execution</span></div>
+        <div class="proof-item"><strong>3</strong><span>product companies</span></div>
+        <div class="proof-item"><strong>IIT Delhi</strong><span>B.Tech credibility</span></div>
+        <div class="proof-item"><strong>AIR 1493</strong><span>JEE Advanced signal</span></div>
+      </div>
+
+      <div class="recruiter-strip" aria-label="Instant recruiter signals">
+        <div class="strip-item"><b>Real apps</b>Melp · Agatsa</div>
+        <div class="strip-item"><b>Realtime</b>Jitsi · XMPP</div>
+        <div class="strip-item"><b>Reliability</b>crash · latency · QA</div>
+        <div class="strip-item"><b>Ownership</b>feature to release</div>
+        <div class="strip-item"><b>Signal</b>IIT Delhi</div>
+      </div>
+
+      <div class="proof-panel instant-proof">
+        <div class="proof-panel-inner">
+          <p><b>Recruiter takeaway:</b> I am strongest for Android roles where the product already has real users, tricky integrations, release pressure, and reliability expectations.</p>
+          <button type="button" class="btn primary hire-trigger">Hire me ↗</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -951,6 +1180,44 @@ footer{
     </div>
   </section>
 
+
+  <section class="section reveal" id="resume">
+    <div class="page">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Resume</div>
+          <h2 class="section-title">A focused two-page resume for recruiters who want the details fast.</h2>
+        </div>
+        <p class="section-sub">The portfolio shows the product proof. The resume gives the clean hiring snapshot: Android experience, real company work, IIT Delhi background, tools, and project ownership.</p>
+      </div>
+
+      <div class="resume-shell">
+        <article class="resume-card">
+          <span class="badge">updated recruiter version</span>
+          <h3>Open the resume before you leave.</h3>
+          <p>Simple, readable, and role-focused — built for Android Engineer, Mobile App Developer, and production debugging roles.</p>
+          <div class="resume-actions">
+            <a class="btn primary" href="Shadab_Abbas_Resume.pdf" target="_blank" rel="noopener">Open resume PDF →</a>
+            <a class="btn" href="Shadab_Abbas_Resume.pdf" target="_blank" rel="noopener">Open in browser</a>
+            <button type="button" class="btn copy-email" data-email="shadababbas.25@gmail.com">Copy email</button>
+          </div>
+          <div class="resume-mini-note">Tip for recruiters: this resume is intentionally kept clean and readable while the portfolio gives the interactive proof of work.</div>
+        </article>
+
+        <aside class="resume-preview" aria-label="Resume highlights" role="button" tabindex="0" data-open-resume title="Open resume PDF">
+          <h4>What the resume covers</h4>
+          <div class="resume-lines">
+            <div class="resume-line"><b>Current role</b><span>Sysmind Tech Pvt Ltd</span></div>
+            <div class="resume-line"><b>Previous work</b><span>Agatsa · Varshyl</span></div>
+            <div class="resume-line"><b>Core stack</b><span>Java · Kotlin · XML · APIs</span></div>
+            <div class="resume-line"><b>Product proof</b><span>Melp · Jitsi · Healthcare apps</span></div>
+            <div class="resume-line"><b>Education</b><span>IIT Delhi · AIR 1493</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <section class="section reveal" id="contact">
     <div class="page">
       <div class="contact-shell">
@@ -959,7 +1226,8 @@ footer{
           <h3>Have an Android product, SDK, or production bug that needs serious execution?</h3>
           <p>I am best suited for Android apps where reliability matters: API-heavy flows, realtime communication, services, notifications, performance evidence, and release-focused engineering.</p>
           <div class="hero-actions">
-            <a class="btn primary" href="https://www.linkedin.com/in/shadababbas/" target="_blank" rel="noopener">Message on LinkedIn →</a>
+            <button type="button" class="btn primary hire-trigger">Send hiring message →</button>
+            <button type="button" class="btn copy-email" data-email="shadababbas.25@gmail.com">Copy email</button>
             <a class="btn" href="https://github.com/shadababbas01" target="_blank" rel="noopener">View GitHub</a>
           </div>
         </div>
@@ -968,12 +1236,16 @@ footer{
           <a class="contact-link" href="https://www.linkedin.com/in/shadababbas/" target="_blank" rel="noopener"><b>LinkedIn</b><span>/in/shadababbas</span></a>
           <a class="contact-link" href="#work"><b>Selected work</b><span>Melp · Agatsa · Jitsi</span></a>
           <a class="contact-link" href="#experience"><b>Experience</b><span>Sysmind · Agatsa · Varshyl</span></a>
+          <a class="contact-link" href="Shadab_Abbas_Resume.pdf" target="_blank" rel="noopener"><b>Resume</b><span>Two-page PDF</span></a>
           <a class="contact-link" href="#education"><b>Education</b><span>IIT Delhi · AIR 1493</span></a>
         </div>
       </div>
     </div>
   </section>
 </main>
+
+<button type="button" class="float-hire hire-trigger" aria-label="Open hire form"><span></span> Hire Shadab</button>
+<div class="toast-copy" id="copyToast" role="status" aria-live="polite">Email copied</div>
 
 <footer>
   <div class="footer-inner">
@@ -1090,6 +1362,99 @@ hireForm.addEventListener('submit', event => {
   }, 1200);
 });
 
+
+const fitProfiles = {
+  android: {
+    tagline: 'Role fit · Android product engineering',
+    title: 'Hire me when your Android app needs ownership, not just code.',
+    body: 'I can take a feature from UI to API integration, handle edge cases, stabilize the flow, test it, document evidence, and push it toward release.',
+    points: [
+      'Production Android experience across Sysmind, Agatsa, and Varshyl.',
+      'Strong Java/Kotlin/XML foundation with practical architecture sense.',
+      'IIT Delhi background gives a strong problem-solving signal without making the work feel academic.'
+    ]
+  },
+  realtime: {
+    tagline: 'Role fit · Communication and collaboration apps',
+    title: 'Hire me when chat, calls, notifications, and lifecycle bugs matter.',
+    body: 'My work includes XMPP messaging, Jitsi call flows, notification launch paths, foreground services, reconnect states, audio route issues, and production communication UX.',
+    points: [
+      'Hands-on with Jitsi SDK, XMPP, FCM, call screens, and background recovery.',
+      'Comfortable debugging edge cases like notification-open flows, missed connection states, retries, and foreground service behavior.',
+      'Can bridge engineering, QA evidence, and product experience instead of treating bugs as isolated tickets.'
+    ]
+  },
+  rescue: {
+    tagline: 'Role fit · Production bug rescue',
+    title: 'Hire me when the app is live and vague bugs need concrete evidence.',
+    body: 'I am comfortable with logs, latency checks, crash analysis, ADB evidence, black-box testing, automation reports, and separating real issues from false positives.',
+    points: [
+      'Performance and reliability mindset: latency, ANR/crash traces, startup/rendering evidence, and API behavior.',
+      'Can create clear reports with exact logs and reproducible findings for engineering and leadership.',
+      'Useful when the product needs fast, practical stabilization rather than theoretical cleanup.'
+    ]
+  },
+  healthcare: {
+    tagline: 'Role fit · Healthcare and device-facing Android',
+    title: 'Hire me when reliability, clarity, and sensitive user flows matter.',
+    body: 'At Agatsa, I worked in a healthcare product context where Android flows need to be predictable, understandable, and safe for real users.',
+    points: [
+      'Experience around health-app style flows, reports, API integration, and device-facing UX.',
+      'Practical understanding of reliability expectations in products where user trust is critical.',
+      'Can combine Android delivery with careful validation, clean UI behavior, and production readiness.'
+    ]
+  }
+};
+
+const fitButtons = document.querySelectorAll('.fit-choice');
+const fitTagline = document.getElementById('fitTagline');
+const fitTitle = document.getElementById('fitTitle');
+const fitBody = document.getElementById('fitBody');
+const fitPoints = document.getElementById('fitPoints');
+fitButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const key = button.getAttribute('data-fit');
+    const profile = fitProfiles[key];
+    if(!profile) return;
+    fitButtons.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+    fitTagline.textContent = profile.tagline;
+    fitTitle.textContent = profile.title;
+    fitBody.textContent = profile.body;
+    fitPoints.innerHTML = profile.points.map(point => `<li>${point}</li>`).join('');
+  });
+});
+
+const copyToast = document.getElementById('copyToast');
+function showCopyToast(text){
+  if(!copyToast) return;
+  copyToast.textContent = text;
+  copyToast.classList.add('show');
+  setTimeout(() => copyToast.classList.remove('show'), 1800);
+}
+document.querySelectorAll('.copy-email').forEach(button => {
+  button.addEventListener('click', async () => {
+    const email = button.getAttribute('data-email') || 'shadababbas.25@gmail.com';
+    try{
+      await navigator.clipboard.writeText(email);
+      showCopyToast('Email copied: ' + email);
+    }catch(error){
+      window.location.href = `mailto:${email}`;
+    }
+  });
+});
+
+
+const resumePdfUrl='Shadab_Abbas_Resume.pdf';
+document.querySelectorAll('[data-open-resume]').forEach(el=>{
+  el.addEventListener('click',()=>window.open(resumePdfUrl,'_blank','noopener'));
+  el.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();
+      window.open(resumePdfUrl,'_blank','noopener');
+    }
+  });
+});
 </script>
 </body>
 </html>
