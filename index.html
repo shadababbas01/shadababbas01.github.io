@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 <style>
 :root{
   --bg:#080A0F;
@@ -260,10 +261,11 @@ nav{
 }
 .education-mark{
   display:grid;place-items:center;width:66px;height:66px;border-radius:23px;
-  color:#0B0F14;font-family:var(--mono);font-weight:900;letter-spacing:-.06em;
-  background:linear-gradient(135deg,var(--gold),#FFF0C4);
+  padding:.55rem;overflow:hidden;
+  background:#FFFFFF;
   box-shadow:0 20px 58px rgba(255,210,138,.16);
 }
+.education-mark img{display:block;width:100%;height:100%;object-fit:contain}
 .education-card h3{color:var(--text-strong);font-size:1.3rem;letter-spacing:-.04em;margin-bottom:.3rem}
 .education-card p{color:var(--muted);font-size:.93rem;max-width:780px}
 .education-note{
@@ -415,26 +417,83 @@ nav{
   color:var(--muted);font-family:var(--mono);transition:.22s ease;
 }
 .project-link:hover{color:#06100A;background:var(--accent);border-color:var(--accent)}
-.timeline{position:relative}
+.timeline{position:relative;display:grid;gap:1.45rem}
 .timeline::before{
-  content:"";position:absolute;left:27px;top:0;bottom:0;width:1px;background:linear-gradient(var(--accent),rgba(255,255,255,.06));
+  content:"";position:absolute;left:50%;top:1.8rem;bottom:1.8rem;width:1px;transform:translateX(-50%);
+  background:linear-gradient(var(--accent),var(--accent-2),rgba(255,255,255,.08));
+  box-shadow:0 0 28px rgba(124,255,178,.18);
 }
 .exp{
-  position:relative;display:grid;grid-template-columns:64px 1fr;gap:1.1rem;padding:0 0 1.25rem;
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:1.25rem;align-items:start;
 }
 .exp:last-child{padding-bottom:0}
 .exp-dot{
   position:relative;z-index:1;display:grid;place-items:center;
+  grid-column:2;grid-row:1;
   width:56px;height:56px;border-radius:20px;background:#0B1018;border:1px solid rgba(124,255,178,.22);
   color:var(--accent);font-family:var(--mono);font-weight:800;
   box-shadow:0 0 0 8px rgba(8,10,15,.9);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
 }
 .exp-panel{
+  grid-column:1;grid-row:1;
+  position:relative;
   border:1px solid var(--border-soft);
   background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
   border-radius:var(--radius);
   padding:1.25rem;
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease;
 }
+.exp:nth-child(even) .exp-panel{grid-column:3}
+.exp:nth-child(odd) .exp-panel::after,.exp:nth-child(even) .exp-panel::before{
+  content:"";position:absolute;top:23px;width:13px;height:13px;background:#111722;border-top:1px solid rgba(255,255,255,.11);transform:rotate(45deg);
+}
+.exp:nth-child(odd) .exp-panel::after{right:-7px;border-right:1px solid rgba(255,255,255,.11)}
+.exp:nth-child(even) .exp-panel::before{left:-7px;border-left:1px solid rgba(255,255,255,.11);border-bottom:1px solid rgba(255,255,255,.11)}
+.exp:hover .exp-panel,.exp:focus-within .exp-panel{
+  transform:translateY(-5px);border-color:rgba(124,255,178,.28);
+  background:linear-gradient(145deg,rgba(124,255,178,.085),rgba(120,168,255,.045),rgba(255,255,255,.035));
+  box-shadow:0 26px 75px rgba(0,0,0,.25);
+}
+.exp:hover .exp-dot,.exp:focus-within .exp-dot{transform:scale(1.08);border-color:rgba(124,255,178,.58);box-shadow:0 0 0 8px rgba(8,10,15,.9),0 0 34px rgba(124,255,178,.20)}
+.company-lockup{display:flex;align-items:center;gap:.8rem;min-width:0}
+.company-logo{
+  flex:0 0 46px;width:46px;height:46px;padding:.42rem;border-radius:15px;object-fit:contain;
+  background:#F7F9FC;border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 30px rgba(0,0,0,.20);
+}
+.company-logo.varshyl{padding:.2rem}
+.exp-signal{
+  grid-column:3;grid-row:1;align-self:stretch;position:relative;overflow:hidden;
+  min-height:100%;padding:1.2rem;border-radius:var(--radius);
+  border:1px solid rgba(120,168,255,.16);
+  background:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
+    radial-gradient(circle at 90% 0%,rgba(120,168,255,.16),transparent 16rem),
+    rgba(9,13,21,.78);
+  background-size:24px 24px,24px 24px,auto,auto;
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+.exp:nth-child(even) .exp-signal{grid-column:1}
+.exp:hover .exp-signal,.exp:focus-within .exp-signal{transform:translateY(-5px);border-color:rgba(120,168,255,.34);box-shadow:0 26px 75px rgba(0,0,0,.22)}
+.signal-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.signal-label{font-family:var(--mono);font-size:.66rem;color:var(--accent-2);letter-spacing:.08em;text-transform:uppercase}
+.signal-live{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);font-family:var(--mono);font-size:.62rem}
+.signal-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.signal-title{color:var(--text-strong);font-size:1.2rem;line-height:1.12;letter-spacing:-.04em;margin-bottom:.45rem}
+.signal-copy{color:var(--muted);font-size:.8rem;line-height:1.55}
+.signal-flow{
+  display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin:1rem 0;
+  padding:.72rem;border-radius:17px;background:rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.07);
+  color:#C6D1E4;font-family:var(--mono);font-size:.65rem;
+}
+.signal-flow i{font-style:normal;color:var(--accent)}
+.signal-stack{display:flex;flex-wrap:wrap;gap:.42rem}
+.signal-stack span{padding:.35rem .5rem;border-radius:999px;background:rgba(120,168,255,.07);border:1px solid rgba(120,168,255,.14);color:#AEB9CD;font-family:var(--mono);font-size:.6rem}
+.signal-bars{height:36px;display:flex;align-items:end;gap:.35rem;margin-top:1rem;opacity:.8}
+.signal-bars span{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(var(--accent-2),rgba(124,255,178,.28));transition:height .3s ease}
+.signal-bars span:nth-child(1){height:38%}.signal-bars span:nth-child(2){height:68%}.signal-bars span:nth-child(3){height:50%}.signal-bars span:nth-child(4){height:88%}.signal-bars span:nth-child(5){height:72%}.signal-bars span:nth-child(6){height:100%}
+.exp:hover .signal-bars span:nth-child(1){height:62%}.exp:hover .signal-bars span:nth-child(2){height:90%}.exp:hover .signal-bars span:nth-child(3){height:74%}
 .exp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.45rem}
 .exp h3{color:var(--text-strong);font-size:1.15rem;letter-spacing:-.03em}
 .exp-role{color:var(--accent-2);font-weight:800;font-size:.88rem;margin-top:.1rem}
@@ -445,20 +504,29 @@ nav{
 .exp li::before{content:"→";position:absolute;left:0;color:var(--accent)}
 .skills-wrap{
   display:grid;
-  grid-template-columns:1.05fr .95fr;
+  grid-template-columns:1fr;
   gap:1.1rem;
 }
-.skill-cloud{display:flex;flex-wrap:wrap;gap:.7rem}
+.skill-cloud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.72rem}
 .skill-pill{
-  padding:.7rem .85rem;border-radius:16px;background:rgba(255,255,255,.055);
+  min-height:76px;padding:.8rem;border-radius:18px;background:rgba(255,255,255,.055);
   border:1px solid var(--border-soft);
-  color:var(--text);font-weight:750;font-size:.88rem;
+  color:var(--text);font-weight:750;font-size:.82rem;
+  display:flex;align-items:center;gap:.7rem;
+  transition:transform .22s ease,border-color .22s ease,background .22s ease;
 }
-.skill-pill:hover{border-color:rgba(124,255,178,.25);color:var(--text-strong)}
+.skill-pill:hover{transform:translateY(-3px);border-color:rgba(124,255,178,.30);background:rgba(124,255,178,.07);color:var(--text-strong)}
+.tech-icon{
+  flex:0 0 38px;display:grid;place-items:center;width:38px;height:38px;border-radius:13px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);font-size:1.35rem;color:var(--accent-2);
+}
+.tech-icon.mono{font-family:var(--mono);font-size:.7rem;font-weight:900;letter-spacing:-.05em;color:var(--accent)}
+.skill-copy{display:grid;line-height:1.2}
+.skill-copy small{margin-top:.25rem;color:var(--faint);font-family:var(--mono);font-size:.59rem;font-weight:500}
 .stack-card h3{color:var(--text-strong);font-size:1.15rem;margin-bottom:.8rem;letter-spacing:-.03em}
-.stack-list{display:grid;gap:.65rem}
+.stack-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
 .stack-list div{
-  display:flex;justify-content:space-between;gap:1rem;padding:.72rem .85rem;border-radius:16px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:.25rem;padding:.82rem .9rem;border-radius:16px;
   background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.07);
 }
 .stack-list span:first-child{color:#B9C3D6;font-weight:750}
@@ -517,8 +585,11 @@ nav{
 .fit-choice.active{border-color:rgba(124,255,178,.48);background:linear-gradient(135deg,rgba(124,255,178,.15),rgba(120,168,255,.06))}
 .fit-choice b{display:block;color:var(--text-strong);font-size:.98rem;letter-spacing:-.025em;margin-bottom:.18rem}
 .fit-choice small{display:block;color:var(--muted);font-size:.78rem;line-height:1.4}
-.fit-choice span{font-family:var(--mono);color:var(--accent);font-size:.8rem;white-space:nowrap;margin-top:.1rem}
+.fit-choice .fit-choice-copy{display:block;color:inherit;font-family:inherit;font-size:inherit;white-space:normal;margin:0}
+.fit-choice > span:last-child{font-family:var(--mono);color:var(--accent);font-size:.8rem;white-space:nowrap;margin-top:.1rem}
 .fit-result{background:linear-gradient(135deg,rgba(124,255,178,.105),rgba(120,168,255,.055),rgba(255,255,255,.035))}
+.fit-result-inner{transition:opacity .18s ease,transform .18s ease}
+.fit-result.updating .fit-result-inner{opacity:.25;transform:translateY(5px)}
 .fit-result h3{color:var(--text-strong);font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.04;letter-spacing:-.06em;margin-bottom:.8rem}
 .fit-result p{color:#AEB9CD;font-size:.96rem;margin-bottom:1rem;max-width:690px}
 .fit-points{display:grid;gap:.62rem;margin:1rem 0 1.1rem;list-style:none}
@@ -568,12 +639,16 @@ nav{
   .fit-layout{grid-template-columns:1fr}
   .proof-grid{grid-template-columns:repeat(2,1fr)}
   .recruiter-strip{grid-template-columns:repeat(2,1fr)}
+  .skill-cloud{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stack-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:680px){
   .proof-grid,.recruiter-strip{grid-template-columns:1fr}
   .fit-choice{display:block}
-  .fit-choice span{display:block;margin-top:.5rem}
+  .fit-choice > span:last-child{display:block;margin-top:.5rem}
   .float-hire{right:14px;left:14px;justify-content:center}
+  .skill-cloud{grid-template-columns:1fr}
+  .stack-list{grid-template-columns:1fr}
 }
 
 /* HIRE MODAL */
@@ -702,9 +777,13 @@ footer{
   .academic-strip{display:block}
   .academic-rank{margin-top:.45rem}
   .project-link{width:100%;height:44px}
-  .exp{grid-template-columns:1fr}
+  .timeline{gap:1rem}
+  .exp{grid-template-columns:52px minmax(0,1fr);gap:.8rem}
   .timeline::before{display:none}
-  .exp-dot{width:48px;height:48px}
+  .exp-dot{grid-column:1;grid-row:1;width:48px;height:48px;box-shadow:none}
+  .exp-panel,.exp:nth-child(even) .exp-panel{grid-column:2;grid-row:1}
+  .exp-signal,.exp:nth-child(even) .exp-signal{grid-column:2;grid-row:2;min-height:0}
+  .exp:nth-child(odd) .exp-panel::after,.exp:nth-child(even) .exp-panel::before{display:none}
   .exp-top{display:block}
   .exp-date{display:block;margin-top:.3rem}
 }
@@ -733,7 +812,7 @@ footer{
   </div>
 </nav>
 
-<div class="hire-modal" id="hireModal" aria-hidden="true">
+<div class="hire-modal" id="hireModal" aria-hidden="true" inert>
   <div class="hire-backdrop" data-close-hire></div>
   <section class="hire-dialog" role="dialog" aria-modal="true" aria-labelledby="hireTitle">
     <button type="button" class="modal-close" aria-label="Close hire form" data-close-hire>×</button>
@@ -823,13 +902,13 @@ footer{
           <a href="https://github.com/shadababbas01" target="_blank" rel="noopener" class="btn">GitHub</a>
           <a href="https://www.linkedin.com/in/shadababbas/" target="_blank" rel="noopener" class="btn">LinkedIn</a>
         </div>
-        <div class="hero-meta" aria-label="Profile highlights">
+        <div class="hero-meta" role="group" aria-label="Profile highlights">
           <div class="metric"><strong>4+ yrs</strong><span>Android experience</span></div>
           <div class="metric"><strong>3</strong><span>product companies</span></div>
           <div class="metric"><strong>IIT Delhi</strong><span>B.Tech foundation</span></div>
           <div class="metric"><strong>AIR 1493</strong><span>JEE Advanced</span></div>
         </div>
-        <div class="academic-strip" aria-label="Academic highlight">
+        <div class="academic-strip" role="note" aria-label="Academic highlight">
           <div><b>IIT Delhi graduate, production Android engineer.</b><span>Academic rigor plus hands-on app delivery — kept visible, not loud.</span></div>
           <div class="academic-rank">JEE Advanced · AIR 1493</div>
         </div>
@@ -873,27 +952,27 @@ footer{
       <div class="section-head">
         <div>
           <div class="eyebrow">Recruiter quick view</div>
-          <h2 class="section-title">Choose what you are hiring for. I will show the strongest fit instantly.</h2>
+          <h2 class="section-title">A strong fit for Android roles that need more than feature coding.</h2>
         </div>
-        <p class="section-sub">This section is designed for busy recruiters and founders: one click, clear role fit, visible proof, and a direct hiring action.</p>
+        <p class="section-sub">Select the capability your role values most to see how my production experience maps to the work.</p>
       </div>
 
       <div class="fit-layout">
         <article class="fit-panel">
           <div class="fit-panel-inner">
             <div class="badge">interactive role match</div>
-            <div class="fit-selector" aria-label="Recruiter role fit selector">
-              <button type="button" class="fit-choice active" data-fit="android">
-                <div><b>Android product engineer</b><small>Native app screens, APIs, releases, maintainability.</small></div><span>best fit</span>
+            <div class="fit-selector" role="group" aria-label="Recruiter role fit selector">
+              <button type="button" class="fit-choice active" data-fit="mobile" aria-pressed="true">
+                <span class="fit-choice-copy"><b>Android / Mobile Engineer</b><small>Modern Android development across UI, data, architecture, and delivery.</small></span><span>core fit</span>
               </button>
-              <button type="button" class="fit-choice" data-fit="realtime">
-                <div><b>Realtime communication app</b><small>Calling, chat, Jitsi, XMPP, FCM, lifecycle recovery.</small></div><span>deep work</span>
+              <button type="button" class="fit-choice" data-fit="ownership" aria-pressed="false">
+                <span class="fit-choice-copy"><b>End-to-end feature ownership</b><small>Requirements, implementation, edge cases, testing, and release support.</small></span><span>product fit</span>
               </button>
-              <button type="button" class="fit-choice" data-fit="rescue">
-                <div><b>Production bug rescue</b><small>Crashes, latency, flaky flows, evidence-based debugging.</small></div><span>practical</span>
+              <button type="button" class="fit-choice" data-fit="quality" aria-pressed="false">
+                <span class="fit-choice-copy"><b>Quality and reliability</b><small>Performance, lifecycle, crash investigation, automation, and regression control.</small></span><span>reliable</span>
               </button>
-              <button type="button" class="fit-choice" data-fit="healthcare">
-                <div><b>Healthcare / device-facing app</b><small>Agatsa experience, reports, device flows, reliability mindset.</small></div><span>domain</span>
+              <button type="button" class="fit-choice" data-fit="delivery" aria-pressed="false">
+                <span class="fit-choice-copy"><b>Cross-functional product delivery</b><small>Collaboration with product, backend, QA, and release teams.</small></span><span>team fit</span>
               </button>
             </div>
           </div>
@@ -901,13 +980,13 @@ footer{
 
         <article class="fit-result" aria-live="polite">
           <div class="fit-result-inner">
-            <div class="fit-tagline" id="fitTagline">Role fit · Android product engineering</div>
-            <h3 id="fitTitle">Hire me when your Android app needs ownership, not just code.</h3>
-            <p id="fitBody">I can take a feature from UI to API integration, handle edge cases, stabilize the flow, test it, document evidence, and push it toward release.</p>
+            <div class="fit-tagline" id="fitTagline">Role fit · Android / Mobile Engineering</div>
+            <h3 id="fitTitle">A production-ready Android engineer with end-to-end ownership.</h3>
+            <p id="fitBody">I build maintainable Android features across UI, APIs, local data, background execution, testing, debugging, and Play Store delivery.</p>
             <ul class="fit-points" id="fitPoints">
-              <li>Production Android experience across Sysmind, Agatsa, and Varshyl.</li>
-              <li>Strong Java/Kotlin/XML foundation with practical architecture sense.</li>
-              <li>IIT Delhi background gives a strong problem-solving signal without making the work feel academic.</li>
+              <li>4+ years of production Android work using Java, Kotlin, XML, Jetpack components, and modern architecture patterns.</li>
+              <li>Experience with REST APIs, Firebase, local persistence, background services, realtime communication, and release-critical flows.</li>
+              <li>Strong debugging and product-delivery mindset backed by real applications, cross-team collaboration, and an IIT Delhi engineering foundation.</li>
             </ul>
             <div class="fit-actions">
               <button type="button" class="btn primary hire-trigger">Start hiring conversation →</button>
@@ -918,24 +997,24 @@ footer{
         </article>
       </div>
 
-      <div class="proof-grid" aria-label="Recruiter proof points">
+      <div class="proof-grid" role="group" aria-label="Recruiter proof points">
         <div class="proof-item"><strong data-count="4">4+</strong><span>years Android execution</span></div>
         <div class="proof-item"><strong>3</strong><span>product companies</span></div>
-        <div class="proof-item"><strong>IIT Delhi</strong><span>B.Tech credibility</span></div>
-        <div class="proof-item"><strong>AIR 1493</strong><span>JEE Advanced signal</span></div>
+        <div class="proof-item"><strong>UI → API</strong><span>end-to-end ownership</span></div>
+        <div class="proof-item"><strong>Build → Release</strong><span>production delivery</span></div>
       </div>
 
-      <div class="recruiter-strip" aria-label="Instant recruiter signals">
-        <div class="strip-item"><b>Real apps</b>Melp · Agatsa</div>
-        <div class="strip-item"><b>Realtime</b>Jitsi · XMPP</div>
-        <div class="strip-item"><b>Reliability</b>crash · latency · QA</div>
-        <div class="strip-item"><b>Ownership</b>feature to release</div>
-        <div class="strip-item"><b>Signal</b>IIT Delhi</div>
+      <div class="recruiter-strip" role="group" aria-label="Instant recruiter signals">
+        <div class="strip-item"><b>Native Android</b>Java · Kotlin · Jetpack</div>
+        <div class="strip-item"><b>App architecture</b>MVVM · modular design</div>
+        <div class="strip-item"><b>Data &amp; services</b>REST · Firebase · Room</div>
+        <div class="strip-item"><b>Quality</b>testing · debugging · performance</div>
+        <div class="strip-item"><b>Delivery</b>Git · CI/CD · Play Store</div>
       </div>
 
       <div class="proof-panel instant-proof">
         <div class="proof-panel-inner">
-          <p><b>Recruiter takeaway:</b> I am strongest for Android roles where the product already has real users, tricky integrations, release pressure, and reliability expectations.</p>
+          <p><b>Recruiter takeaway:</b> A well-rounded fit for Android Developer and Mobile Engineer roles that value clean implementation, ownership, reliability, teamwork, and production delivery.</p>
           <button type="button" class="btn primary hire-trigger">Hire me ↗</button>
         </div>
       </div>
@@ -1019,12 +1098,12 @@ footer{
         <article class="project">
           <div class="project-index">04</div>
           <div>
-            <h3>Android QA Automation & Performance Evidence Framework</h3>
+            <h3>Android QA Automation &amp; Performance Evidence Framework</h3>
             <p>Black-box Android test and evidence workflow for startup, UI rendering, call-screen flows, API latency, logs, and release reports.</p>
             <div class="project-note">Focus: concrete evidence, reproducible terminal output, ADB-based checks, Maestro/Appium-style flows, latency summaries, and report-ready findings.</div>
             <div class="tag-row"><span class="tag">ADB</span><span class="tag">Maestro</span><span class="tag">Appium</span><span class="tag">Logs</span><span class="tag">Performance</span></div>
           </div>
-          <span class="project-link" aria-label="Internal project">•</span>
+          <span class="project-link" title="Internal project">•</span>
         </article>
       </div>
     </div>
@@ -1035,19 +1114,22 @@ footer{
       <div class="section-head">
         <div>
           <div class="eyebrow">Experience</div>
-          <h2 class="section-title">Company work that shaped the engineering style.</h2>
+          <h2 class="section-title">A career timeline built around shipping reliable Android products.</h2>
         </div>
-        <p class="section-sub">Focused on Android product delivery, debugging production issues, and making mobile systems reliable enough for real users.</p>
+        <p class="section-sub">Explore the alternating timeline to see how each role expanded my product ownership, technical depth, and production responsibility.</p>
       </div>
 
       <div class="timeline">
-        <article class="exp">
+        <article class="exp" tabindex="0">
           <div class="exp-dot">01</div>
           <div class="exp-panel">
             <div class="exp-top">
-              <div>
-                <h3>Sysmind Tech Pvt Ltd</h3>
-                <div class="exp-role">Android Developer · Full-time</div>
+              <div class="company-lockup">
+                <img class="company-logo" src="assets/logos/sysmind-logo.png" alt="SysMind logo" loading="lazy" width="46" height="46">
+                <div>
+                  <h3>Sysmind Tech Pvt Ltd</h3>
+                  <div class="exp-role">Android Developer · Full-time</div>
+                </div>
               </div>
               <span class="exp-date">Mar 2023 — Present</span>
             </div>
@@ -1059,15 +1141,26 @@ footer{
             </ul>
             <div class="tag-row"><span class="tag">MelpApp</span><span class="tag">Jitsi</span><span class="tag">XMPP</span><span class="tag">Android QA</span><span class="tag">Play Store</span></div>
           </div>
+          <aside class="exp-signal" aria-label="SysMind technical focus">
+            <div class="signal-head"><span class="signal-label">production.signal</span><span class="signal-live">shipping now</span></div>
+            <h4 class="signal-title">Realtime systems + product reliability</h4>
+            <p class="signal-copy">Engineering Android flows where messaging, calls, lifecycle recovery, APIs, and release safety intersect.</p>
+            <div class="signal-flow"><span>UI</span><i>→</i><span>API</span><i>→</i><span>Realtime</span><i>→</i><span>Release</span></div>
+            <div class="signal-stack"><span>Jitsi</span><span>XMPP</span><span>FCM</span><span>Services</span><span>QA</span></div>
+            <div class="signal-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </aside>
         </article>
 
-        <article class="exp">
+        <article class="exp" tabindex="0">
           <div class="exp-dot">02</div>
           <div class="exp-panel">
             <div class="exp-top">
-              <div>
-                <h3>Agatsa Software Pvt. Ltd</h3>
-                <div class="exp-role">Android Developer · Full-time</div>
+              <div class="company-lockup">
+                <img class="company-logo" src="assets/logos/agatsa-logo.png" alt="Agatsa logo" loading="lazy" width="46" height="46">
+                <div>
+                  <h3>Agatsa Software Pvt. Ltd</h3>
+                  <div class="exp-role">Android Developer · Full-time</div>
+                </div>
               </div>
               <span class="exp-date">Jun 2022 — Mar 2023</span>
             </div>
@@ -1079,15 +1172,26 @@ footer{
             </ul>
             <div class="tag-row"><span class="tag">SanketLife</span><span class="tag">Agatsa One</span><span class="tag">Healthcare</span><span class="tag">Retrofit</span><span class="tag">Android XML</span></div>
           </div>
+          <aside class="exp-signal" aria-label="Agatsa technical focus">
+            <div class="signal-head"><span class="signal-label">health.signal</span><span class="signal-live">validated flows</span></div>
+            <h4 class="signal-title">Device data + dependable health UX</h4>
+            <p class="signal-copy">Building clear Android journeys around medical-device data, reports, APIs, local state, and lifecycle correctness.</p>
+            <div class="signal-flow"><span>Device</span><i>→</i><span>Data</span><i>→</i><span>App</span><i>→</i><span>Report</span></div>
+            <div class="signal-stack"><span>Healthcare</span><span>Retrofit</span><span>State</span><span>Reports</span><span>UX</span></div>
+            <div class="signal-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </aside>
         </article>
 
-        <article class="exp">
+        <article class="exp" tabindex="0">
           <div class="exp-dot">03</div>
           <div class="exp-panel">
             <div class="exp-top">
-              <div>
-                <h3>Varshyl Technology Pvt. Ltd</h3>
-                <div class="exp-role">Android Developer Intern</div>
+              <div class="company-lockup">
+                <img class="company-logo varshyl" src="assets/logos/varshyl-logo.png" alt="Varshyl logo" loading="lazy" width="46" height="46">
+                <div>
+                  <h3>Varshyl Technology Pvt. Ltd</h3>
+                  <div class="exp-role">Android Developer Intern</div>
+                </div>
               </div>
               <span class="exp-date">Mar 2022 — May 2022</span>
             </div>
@@ -1098,6 +1202,14 @@ footer{
             </ul>
             <div class="tag-row"><span class="tag">Java</span><span class="tag">XML</span><span class="tag">Retrofit</span><span class="tag">Gson</span><span class="tag">MVP/MVVM</span></div>
           </div>
+          <aside class="exp-signal" aria-label="Varshyl technical focus">
+            <div class="signal-head"><span class="signal-label">foundation.init</span><span class="signal-live">career launch</span></div>
+            <h4 class="signal-title">Android foundations + API delivery</h4>
+            <p class="signal-copy">Turning core Java/XML knowledge into maintainable product screens, network integrations, and review-ready code.</p>
+            <div class="signal-flow"><span>Screen</span><i>→</i><span>Model</span><i>→</i><span>API</span><i>→</i><span>Review</span></div>
+            <div class="signal-stack"><span>Java</span><span>XML</span><span>Retrofit</span><span>Gson</span><span>MVVM</span></div>
+            <div class="signal-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </aside>
         </article>
       </div>
     </div>
@@ -1114,14 +1226,14 @@ footer{
       </div>
 
       <article class="education-card">
-        <div class="education-mark">IIT</div>
+        <div class="education-mark"><img src="assets/logos/iit-delhi-logo.png" alt="IIT Delhi logo" loading="lazy" width="66" height="66"></div>
         <div>
           <h3>Indian Institute of Technology Delhi</h3>
           <p>B.Tech graduate with a strong computer-science and engineering mindset applied to Android product development, production debugging, API-heavy systems, realtime communication flows, and release-focused execution.</p>
           <div class="education-note">A concise academic signal: selected through JEE Advanced with AIR 1493, then shaped into practical product engineering across Sysmind, Agatsa, and Varshyl.</div>
           <div class="tag-row"><span class="tag">IIT Delhi</span><span class="tag">B.Tech</span><span class="tag">JEE Advanced AIR 1493</span><span class="tag">Problem solving</span><span class="tag">Engineering fundamentals</span></div>
         </div>
-        <div class="education-side" aria-label="Education highlights">
+        <div class="education-side" role="group" aria-label="Education highlights">
           <div><b>B.Tech</b><span>IIT Delhi</span></div>
           <div><b>AIR 1493</b><span>JEE Advanced</span></div>
         </div>
@@ -1134,34 +1246,39 @@ footer{
       <div class="section-head">
         <div>
           <div class="eyebrow">Stack</div>
-          <h2 class="section-title">Tools I actually use to ship Android apps.</h2>
+          <h2 class="section-title">A complete Android stack—from product code to production delivery.</h2>
         </div>
-        <p class="section-sub">Practical, production-facing Android stack — not buzzwords.</p>
+        <p class="section-sub">A recruiter-friendly view of the languages, frameworks, services, testing tools, and delivery systems behind my work.</p>
       </div>
 
       <div class="skills-wrap">
         <div class="card stack-card"><div class="card-inner">
           <h3>Engineering toolkit</h3>
           <div class="skill-cloud">
-            <span class="skill-pill">Java</span>
-            <span class="skill-pill">Kotlin</span>
-            <span class="skill-pill">Android XML</span>
-            <span class="skill-pill">Jetpack Compose</span>
-            <span class="skill-pill">MVVM</span>
-            <span class="skill-pill">Clean Architecture</span>
-            <span class="skill-pill">Retrofit</span>
-            <span class="skill-pill">OkHttp</span>
-            <span class="skill-pill">Room / SQLite</span>
-            <span class="skill-pill">WorkManager</span>
-            <span class="skill-pill">Firebase FCM</span>
-            <span class="skill-pill">Jitsi SDK</span>
-            <span class="skill-pill">XMPP</span>
-            <span class="skill-pill">Coroutines</span>
-            <span class="skill-pill">Git / GitHub</span>
-            <span class="skill-pill">ADB</span>
-            <span class="skill-pill">Maestro</span>
-            <span class="skill-pill">Appium</span>
-            <span class="skill-pill">Play Console</span>
+            <span class="skill-pill"><span class="tech-icon"><i class="devicon-java-plain colored"></i></span><span class="skill-copy">Java<small>core Android</small></span></span>
+            <span class="skill-pill"><span class="tech-icon"><i class="devicon-kotlin-plain colored"></i></span><span class="skill-copy">Kotlin<small>modern Android</small></span></span>
+            <span class="skill-pill"><span class="tech-icon"><i class="devicon-android-plain colored"></i></span><span class="skill-copy">Android SDK<small>native platform</small></span></span>
+            <span class="skill-pill"><span class="tech-icon mono">XML</span><span class="skill-copy">Android XML<small>responsive UI</small></span></span>
+            <span class="skill-pill"><span class="tech-icon"><i class="devicon-jetpackcompose-plain colored"></i></span><span class="skill-copy">Jetpack Compose<small>declarative UI</small></span></span>
+            <span class="skill-pill"><span class="tech-icon mono">MVVM</span><span class="skill-copy">MVVM<small>state &amp; architecture</small></span></span>
+            <span class="skill-pill"><span class="tech-icon mono">CA</span><span class="skill-copy">Clean Architecture<small>maintainable layers</small></span></span>
+            <span class="skill-pill"><span class="tech-icon mono">REST</span><span class="skill-copy">REST APIs<small>JSON integration</small></span></span>
+            <span class="skill-pill"><span class="tech-icon mono">R2</span><span class="skill-copy">Retrofit / OkHttp<small>networking</small></span></span>
+            <span class="skill-pill"><span class="tech-icon"><i class="devicon-firebase-plain colored"></i></span><span class="skill-copy">Firebase<small>FCM · analytics</small></span></span>
+            <span class="skill-pill"><span class="tech-icon"><i class="devicon-sqlite-plain colored"></i></span><span class="skill-copy">Room / SQLite<small>local persistence</small></span></span>
+            <span class="skill-pill"><span class="tech-icon mono">WM</span><span class="skill-copy">WorkManager<small>background work</small></span></span>
+            <span class="skill-pill"><span class="tech-icon mono">CO</span><span class="skill-copy">Coroutines<small>async execution</small></span></span>
+            <span class="skill-pill"><span class="tech-icon mono">RT</span><span class="skill-copy">Jitsi / XMPP<small>realtime systems</small></span></span>
+            <span class="skill-pill"><span class="tech-icon"><i class="devicon-gradle-original colored"></i></span><span class="skill-copy">Gradle<small>build tooling</small></span></span>
+            <span class="skill-pill"><span class="tech-icon"><i class="devicon-git-plain colored"></i></span><span class="skill-copy">Git / GitHub<small>version control</small></span></span>
+            <span class="skill-pill"><span class="tech-icon"><i class="devicon-jenkins-line colored"></i></span><span class="skill-copy">CI/CD · Jenkins<small>delivery pipeline</small></span></span>
+            <span class="skill-pill"><span class="tech-icon mono">TEST</span><span class="skill-copy">JUnit / Espresso<small>Android testing</small></span></span>
+            <span class="skill-pill"><span class="tech-icon mono">AUTO</span><span class="skill-copy">Maestro / Appium<small>UI automation</small></span></span>
+            <span class="skill-pill"><span class="tech-icon mono">ADB</span><span class="skill-copy">ADB / Logcat<small>debugging evidence</small></span></span>
+            <span class="skill-pill"><span class="tech-icon"><i class="devicon-postman-plain colored"></i></span><span class="skill-copy">Postman<small>API validation</small></span></span>
+            <span class="skill-pill"><span class="tech-icon"><i class="devicon-linux-plain colored"></i></span><span class="skill-copy">Linux / Bash<small>developer tooling</small></span></span>
+            <span class="skill-pill"><span class="tech-icon mono">OBS</span><span class="skill-copy">Sentry / Analytics<small>observability</small></span></span>
+            <span class="skill-pill"><span class="tech-icon mono">PLAY</span><span class="skill-copy">Play Console<small>release management</small></span></span>
           </div>
         </div></div>
 
@@ -1204,7 +1321,7 @@ footer{
           <div class="resume-mini-note">Tip for recruiters: this resume is intentionally kept clean and readable while the portfolio gives the interactive proof of work.</div>
         </article>
 
-        <aside class="resume-preview" aria-label="Resume highlights" role="button" tabindex="0" data-open-resume title="Open resume PDF">
+        <a class="resume-preview" aria-label="Resume highlights — open resume PDF" href="Shadab_Abbas_Resume.pdf" target="_blank" rel="noopener" title="Open resume PDF">
           <h4>What the resume covers</h4>
           <div class="resume-lines">
             <div class="resume-line"><b>Current role</b><span>Sysmind Tech Pvt Ltd</span></div>
@@ -1213,7 +1330,7 @@ footer{
             <div class="resume-line"><b>Product proof</b><span>Melp · Jitsi · Healthcare apps</span></div>
             <div class="resume-line"><b>Education</b><span>IIT Delhi · AIR 1493</span></div>
           </div>
-        </aside>
+        </a>
       </div>
     </div>
   </section>
@@ -1271,6 +1388,7 @@ const hireStatus = document.getElementById('hireStatus');
 const firstHireInput = document.getElementById('hireName');
 
 function openHireModal(){
+  hireModal.removeAttribute('inert');
   hireModal.classList.add('open');
   hireModal.setAttribute('aria-hidden','false');
   document.body.classList.add('modal-open');
@@ -1279,6 +1397,7 @@ function openHireModal(){
 function closeHireModal(){
   hireModal.classList.remove('open');
   hireModal.setAttribute('aria-hidden','true');
+  hireModal.setAttribute('inert','');
   document.body.classList.remove('modal-open');
 }
 hireTriggers.forEach(btn => btn.addEventListener('click', openHireModal));
@@ -1364,44 +1483,44 @@ hireForm.addEventListener('submit', event => {
 
 
 const fitProfiles = {
-  android: {
-    tagline: 'Role fit · Android product engineering',
-    title: 'Hire me when your Android app needs ownership, not just code.',
-    body: 'I can take a feature from UI to API integration, handle edge cases, stabilize the flow, test it, document evidence, and push it toward release.',
+  mobile: {
+    tagline: 'Role fit · Android / Mobile Engineering',
+    title: 'A production-ready Android engineer with end-to-end ownership.',
+    body: 'I build maintainable Android features across UI, APIs, local data, background execution, testing, debugging, and Play Store delivery.',
     points: [
-      'Production Android experience across Sysmind, Agatsa, and Varshyl.',
-      'Strong Java/Kotlin/XML foundation with practical architecture sense.',
-      'IIT Delhi background gives a strong problem-solving signal without making the work feel academic.'
+      '4+ years of production Android work using Java, Kotlin, XML, Jetpack components, and modern architecture patterns.',
+      'Experience with REST APIs, Firebase, local persistence, background services, realtime communication, and release-critical flows.',
+      'Strong debugging and product-delivery mindset backed by real applications, cross-team collaboration, and an IIT Delhi engineering foundation.'
     ]
   },
-  realtime: {
-    tagline: 'Role fit · Communication and collaboration apps',
-    title: 'Hire me when chat, calls, notifications, and lifecycle bugs matter.',
-    body: 'My work includes XMPP messaging, Jitsi call flows, notification launch paths, foreground services, reconnect states, audio route issues, and production communication UX.',
+  ownership: {
+    tagline: 'Role fit · End-to-end feature ownership',
+    title: 'From requirement clarification to a tested, release-ready feature.',
+    body: 'I work beyond isolated tickets: I trace existing behavior, align UI with backend contracts, implement the flow, handle failure states, verify it on real devices, and document the result.',
     points: [
-      'Hands-on with Jitsi SDK, XMPP, FCM, call screens, and background recovery.',
-      'Comfortable debugging edge cases like notification-open flows, missed connection states, retries, and foreground service behavior.',
-      'Can bridge engineering, QA evidence, and product experience instead of treating bugs as isolated tickets.'
+      'Comfortable across UI, business logic, networking, persistence, notifications, and Android lifecycle behavior.',
+      'Practical experience resolving integration conflicts and protecting existing behavior during large feature merges.',
+      'Able to communicate implementation decisions through concise technical documentation and evidence-based work reports.'
     ]
   },
-  rescue: {
-    tagline: 'Role fit · Production bug rescue',
-    title: 'Hire me when the app is live and vague bugs need concrete evidence.',
-    body: 'I am comfortable with logs, latency checks, crash analysis, ADB evidence, black-box testing, automation reports, and separating real issues from false positives.',
+  quality: {
+    tagline: 'Role fit · Quality, performance, and reliability',
+    title: 'I treat production reliability as part of development—not an afterthought.',
+    body: 'My workflow combines implementation with crash analysis, logs, API latency checks, lifecycle testing, automation, regression validation, and concrete evidence.',
     points: [
-      'Performance and reliability mindset: latency, ANR/crash traces, startup/rendering evidence, and API behavior.',
-      'Can create clear reports with exact logs and reproducible findings for engineering and leadership.',
-      'Useful when the product needs fast, practical stabilization rather than theoretical cleanup.'
+      'Hands-on investigation of ANRs, crashes, notification paths, background services, rendering behavior, and API failures.',
+      'Experience with ADB, Logcat, Maestro, Appium, test reporting, and separating legitimate defects from false positives.',
+      'Focused on fixes that are measurable, reproducible, and safe to release.'
     ]
   },
-  healthcare: {
-    tagline: 'Role fit · Healthcare and device-facing Android',
-    title: 'Hire me when reliability, clarity, and sensitive user flows matter.',
-    body: 'At Agatsa, I worked in a healthcare product context where Android flows need to be predictable, understandable, and safe for real users.',
+  delivery: {
+    tagline: 'Role fit · Cross-functional product delivery',
+    title: 'An engineer who can connect product intent with production execution.',
+    body: 'I collaborate across Android, backend, QA, product, and release work to identify dependencies early, clarify behavior, resolve integration issues, and move features toward delivery.',
     points: [
-      'Experience around health-app style flows, reports, API integration, and device-facing UX.',
-      'Practical understanding of reliability expectations in products where user trust is critical.',
-      'Can combine Android delivery with careful validation, clean UI behavior, and production readiness.'
+      'Experience in communication, collaboration, healthcare, and device-facing product environments.',
+      'Comfortable translating technical findings into clear updates for engineers, QA, and stakeholders.',
+      'Strong fit for teams that value ownership, practical problem solving, release discipline, and continuous improvement.'
     ]
   }
 };
@@ -1416,12 +1535,21 @@ fitButtons.forEach(button => {
     const key = button.getAttribute('data-fit');
     const profile = fitProfiles[key];
     if(!profile) return;
-    fitButtons.forEach(btn => btn.classList.remove('active'));
+    fitButtons.forEach(btn => {
+      btn.classList.remove('active');
+      btn.setAttribute('aria-pressed', 'false');
+    });
     button.classList.add('active');
-    fitTagline.textContent = profile.tagline;
-    fitTitle.textContent = profile.title;
-    fitBody.textContent = profile.body;
-    fitPoints.innerHTML = profile.points.map(point => `<li>${point}</li>`).join('');
+    button.setAttribute('aria-pressed', 'true');
+    const result = button.closest('.fit-layout')?.querySelector('.fit-result');
+    if(result) result.classList.add('updating');
+    window.setTimeout(() => {
+      fitTagline.textContent = profile.tagline;
+      fitTitle.textContent = profile.title;
+      fitBody.textContent = profile.body;
+      fitPoints.innerHTML = profile.points.map(point => `<li>${point}</li>`).join('');
+      if(result) result.classList.remove('updating');
+    }, 150);
   });
 });
 
