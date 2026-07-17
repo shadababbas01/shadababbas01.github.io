@@ -462,38 +462,60 @@ nav{
   background:#F7F9FC;border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 30px rgba(0,0,0,.20);
 }
 .company-logo.varshyl{padding:.2rem}
-.exp-signal{
-  grid-column:3;grid-row:1;align-self:stretch;position:relative;overflow:hidden;
-  min-height:100%;padding:1.2rem;border-radius:var(--radius);
-  border:1px solid rgba(120,168,255,.16);
+.experience-laptop{
+  grid-column:3;grid-row:1;align-self:center;position:relative;padding:0 .55rem 14px;
+  perspective:1100px;
+}
+.exp:nth-child(even) .experience-laptop{grid-column:1}
+.laptop-display{
+  position:relative;padding:7px;border-radius:20px 20px 13px 13px;
+  background:linear-gradient(145deg,#394253,#111723 46%,#30394A);
+  border:1px solid rgba(255,255,255,.20);
+  box-shadow:0 28px 70px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.15);
+  transform:rotateY(-2deg) rotateX(1deg);
+  transition:transform .32s ease,box-shadow .32s ease;
+}
+.exp:nth-child(even) .laptop-display{transform:rotateY(2deg) rotateX(1deg)}
+.exp:hover .laptop-display,.exp:focus-within .laptop-display{transform:translateY(-7px) rotateY(0) rotateX(0);box-shadow:0 36px 90px rgba(0,0,0,.42),0 0 45px rgba(120,168,255,.10)}
+.laptop-display::before{
+  content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);
+  width:5px;height:5px;border-radius:50%;background:#05070B;box-shadow:0 0 0 1px rgba(255,255,255,.10);
+}
+.laptop-screen{overflow:hidden;border-radius:14px 14px 9px 9px;background:#070B12;border:1px solid rgba(0,0,0,.75)}
+.laptop-toolbar{
+  min-height:42px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.7rem;
+  padding:.62rem .75rem;background:linear-gradient(180deg,#17202E,#101722);border-bottom:1px solid rgba(255,255,255,.07);
+}
+.laptop-dots{display:flex;gap:.34rem}
+.laptop-dots i{display:block;width:8px;height:8px;border-radius:50%;background:#FF6575}
+.laptop-dots i:nth-child(2){background:#FFD36B}.laptop-dots i:nth-child(3){background:#7CFFB2}
+.laptop-owner{color:#EEF4FF;font-size:.74rem;letter-spacing:-.02em;text-align:center;white-space:nowrap}
+.laptop-file{justify-self:end;color:#65728A;font-family:var(--mono);font-size:.55rem;white-space:nowrap}
+.laptop-code{
+  min-height:205px;margin:0;padding:1rem 1.05rem;overflow:hidden;
   background:
-    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),
-    radial-gradient(circle at 90% 0%,rgba(120,168,255,.16),transparent 16rem),
-    rgba(9,13,21,.78);
-  background-size:24px 24px,24px 24px,auto,auto;
-  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+    radial-gradient(circle at 88% 0%,rgba(120,168,255,.10),transparent 13rem),
+    linear-gradient(180deg,#080D16,#070A11);
+  color:#C7D2E5;font-family:var(--mono);font-size:clamp(.58rem,.78vw,.7rem);line-height:1.85;white-space:pre-wrap;
 }
-.exp:nth-child(even) .exp-signal{grid-column:1}
-.exp:hover .exp-signal,.exp:focus-within .exp-signal{transform:translateY(-5px);border-color:rgba(120,168,255,.34);box-shadow:0 26px 75px rgba(0,0,0,.22)}
-.signal-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
-.signal-label{font-family:var(--mono);font-size:.66rem;color:var(--accent-2);letter-spacing:.08em;text-transform:uppercase}
-.signal-live{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);font-family:var(--mono);font-size:.62rem}
-.signal-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
-.signal-title{color:var(--text-strong);font-size:1.2rem;line-height:1.12;letter-spacing:-.04em;margin-bottom:.45rem}
-.signal-copy{color:var(--muted);font-size:.8rem;line-height:1.55}
-.signal-flow{
-  display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin:1rem 0;
-  padding:.72rem;border-radius:17px;background:rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.07);
-  color:#C6D1E4;font-family:var(--mono);font-size:.65rem;
+.laptop-code .ln{display:inline-block;width:1.55rem;color:#354158;user-select:none}
+.laptop-code .kw{color:var(--accent-3)}
+.laptop-code .type{color:var(--accent-2)}
+.laptop-code .str{color:var(--accent)}
+.laptop-code .fn{color:#FFD28A}
+.laptop-code .cm{color:#56647B}
+.laptop-status{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.42rem .75rem;
+  background:#0D1420;border-top:1px solid rgba(255,255,255,.06);color:#65728A;font-family:var(--mono);font-size:.54rem;
 }
-.signal-flow i{font-style:normal;color:var(--accent)}
-.signal-stack{display:flex;flex-wrap:wrap;gap:.42rem}
-.signal-stack span{padding:.35rem .5rem;border-radius:999px;background:rgba(120,168,255,.07);border:1px solid rgba(120,168,255,.14);color:#AEB9CD;font-family:var(--mono);font-size:.6rem}
-.signal-bars{height:36px;display:flex;align-items:end;gap:.35rem;margin-top:1rem;opacity:.8}
-.signal-bars span{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(var(--accent-2),rgba(124,255,178,.28));transition:height .3s ease}
-.signal-bars span:nth-child(1){height:38%}.signal-bars span:nth-child(2){height:68%}.signal-bars span:nth-child(3){height:50%}.signal-bars span:nth-child(4){height:88%}.signal-bars span:nth-child(5){height:72%}.signal-bars span:nth-child(6){height:100%}
-.exp:hover .signal-bars span:nth-child(1){height:62%}.exp:hover .signal-bars span:nth-child(2){height:90%}.exp:hover .signal-bars span:nth-child(3){height:74%}
+.laptop-status span:first-child{color:var(--accent)}
+.laptop-base{
+  position:relative;width:108%;height:13px;margin-left:-4%;
+  background:linear-gradient(180deg,#465063,#1B2230 65%,#0A0D13);border-radius:2px 2px 12px 12px;
+  clip-path:polygon(3% 0,97% 0,100% 72%,96% 100%,4% 100%,0 72%);
+  box-shadow:0 15px 30px rgba(0,0,0,.32);
+}
+.laptop-base span{position:absolute;left:50%;top:0;transform:translateX(-50%);width:20%;height:5px;border-radius:0 0 7px 7px;background:#111722;border:1px solid rgba(255,255,255,.08);border-top:0}
 .exp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.45rem}
 .exp h3{color:var(--text-strong);font-size:1.15rem;letter-spacing:-.03em}
 .exp-role{color:var(--accent-2);font-weight:800;font-size:.88rem;margin-top:.1rem}
@@ -782,7 +804,7 @@ footer{
   .timeline::before{display:none}
   .exp-dot{grid-column:1;grid-row:1;width:48px;height:48px;box-shadow:none}
   .exp-panel,.exp:nth-child(even) .exp-panel{grid-column:2;grid-row:1}
-  .exp-signal,.exp:nth-child(even) .exp-signal{grid-column:2;grid-row:2;min-height:0}
+  .experience-laptop,.exp:nth-child(even) .experience-laptop{grid-column:2;grid-row:2;width:100%;max-width:430px}
   .exp:nth-child(odd) .exp-panel::after,.exp:nth-child(even) .exp-panel::before{display:none}
   .exp-top{display:block}
   .exp-date{display:block;margin-top:.3rem}
@@ -1141,13 +1163,26 @@ footer{
             </ul>
             <div class="tag-row"><span class="tag">MelpApp</span><span class="tag">Jitsi</span><span class="tag">XMPP</span><span class="tag">Android QA</span><span class="tag">Play Store</span></div>
           </div>
-          <aside class="exp-signal" aria-label="SysMind technical focus">
-            <div class="signal-head"><span class="signal-label">production.signal</span><span class="signal-live">shipping now</span></div>
-            <h4 class="signal-title">Realtime systems + product reliability</h4>
-            <p class="signal-copy">Engineering Android flows where messaging, calls, lifecycle recovery, APIs, and release safety intersect.</p>
-            <div class="signal-flow"><span>UI</span><i>→</i><span>API</span><i>→</i><span>Realtime</span><i>→</i><span>Release</span></div>
-            <div class="signal-stack"><span>Jitsi</span><span>XMPP</span><span>FCM</span><span>Services</span><span>QA</span></div>
-            <div class="signal-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <aside class="experience-laptop" aria-label="Shadab Abbas SysMind Android work visual">
+            <div class="laptop-display">
+              <div class="laptop-screen">
+                <div class="laptop-toolbar">
+                  <span class="laptop-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <strong class="laptop-owner">Shadab Abbas</strong>
+                  <span class="laptop-file">AndroidEngineer.kt</span>
+                </div>
+                <pre class="laptop-code"><span class="ln">01</span><span class="kw">class</span> <span class="type">AndroidEngineer</span> {
+<span class="ln">02</span>  <span class="kw">val</span> company = <span class="str">"SysMind"</span>
+<span class="ln">03</span>  <span class="kw">val</span> product = <span class="str">"MelpApp"</span>
+<span class="ln">04</span>  <span class="kw">val</span> focus = listOf(
+<span class="ln">05</span>    <span class="str">"Jitsi"</span>, <span class="str">"XMPP"</span>, <span class="str">"FCM"</span>
+<span class="ln">06</span>  )
+<span class="ln">07</span>  <span class="kw">fun</span> <span class="fn">ship</span>() = <span class="str">"reliable"</span>
+<span class="ln">08</span>}</pre>
+                <div class="laptop-status"><span>● production ready</span><span>feature → release</span></div>
+              </div>
+            </div>
+            <div class="laptop-base" aria-hidden="true"><span></span></div>
           </aside>
         </article>
 
@@ -1172,13 +1207,26 @@ footer{
             </ul>
             <div class="tag-row"><span class="tag">SanketLife</span><span class="tag">Agatsa One</span><span class="tag">Healthcare</span><span class="tag">Retrofit</span><span class="tag">Android XML</span></div>
           </div>
-          <aside class="exp-signal" aria-label="Agatsa technical focus">
-            <div class="signal-head"><span class="signal-label">health.signal</span><span class="signal-live">validated flows</span></div>
-            <h4 class="signal-title">Device data + dependable health UX</h4>
-            <p class="signal-copy">Building clear Android journeys around medical-device data, reports, APIs, local state, and lifecycle correctness.</p>
-            <div class="signal-flow"><span>Device</span><i>→</i><span>Data</span><i>→</i><span>App</span><i>→</i><span>Report</span></div>
-            <div class="signal-stack"><span>Healthcare</span><span>Retrofit</span><span>State</span><span>Reports</span><span>UX</span></div>
-            <div class="signal-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <aside class="experience-laptop" aria-label="Shadab Abbas Agatsa Android work visual">
+            <div class="laptop-display">
+              <div class="laptop-screen">
+                <div class="laptop-toolbar">
+                  <span class="laptop-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <strong class="laptop-owner">Shadab Abbas</strong>
+                  <span class="laptop-file">HealthFlow.kt</span>
+                </div>
+                <pre class="laptop-code"><span class="ln">01</span><span class="kw">class</span> <span class="type">HealthTechEngineer</span> {
+<span class="ln">02</span>  <span class="kw">val</span> company = <span class="str">"Agatsa"</span>
+<span class="ln">03</span>  <span class="kw">val</span> domain = <span class="str">"Healthcare"</span>
+<span class="ln">04</span>  <span class="kw">fun</span> <span class="fn">buildFlow</span>() =
+<span class="ln">05</span>    deviceData
+<span class="ln">06</span>      .toAppState()
+<span class="ln">07</span>      .toReliableReport()
+<span class="ln">08</span>}</pre>
+                <div class="laptop-status"><span>● validated flow</span><span>device → report</span></div>
+              </div>
+            </div>
+            <div class="laptop-base" aria-hidden="true"><span></span></div>
           </aside>
         </article>
 
@@ -1202,13 +1250,26 @@ footer{
             </ul>
             <div class="tag-row"><span class="tag">Java</span><span class="tag">XML</span><span class="tag">Retrofit</span><span class="tag">Gson</span><span class="tag">MVP/MVVM</span></div>
           </div>
-          <aside class="exp-signal" aria-label="Varshyl technical focus">
-            <div class="signal-head"><span class="signal-label">foundation.init</span><span class="signal-live">career launch</span></div>
-            <h4 class="signal-title">Android foundations + API delivery</h4>
-            <p class="signal-copy">Turning core Java/XML knowledge into maintainable product screens, network integrations, and review-ready code.</p>
-            <div class="signal-flow"><span>Screen</span><i>→</i><span>Model</span><i>→</i><span>API</span><i>→</i><span>Review</span></div>
-            <div class="signal-stack"><span>Java</span><span>XML</span><span>Retrofit</span><span>Gson</span><span>MVVM</span></div>
-            <div class="signal-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <aside class="experience-laptop" aria-label="Shadab Abbas Varshyl Android work visual">
+            <div class="laptop-display">
+              <div class="laptop-screen">
+                <div class="laptop-toolbar">
+                  <span class="laptop-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <strong class="laptop-owner">Shadab Abbas</strong>
+                  <span class="laptop-file">Foundation.java</span>
+                </div>
+                <pre class="laptop-code"><span class="ln">01</span><span class="kw">class</span> <span class="type">AndroidFoundation</span> {
+<span class="ln">02</span>  String company = <span class="str">"Varshyl"</span>;
+<span class="ln">03</span>  String[] stack = {
+<span class="ln">04</span>    <span class="str">"Java"</span>, <span class="str">"XML"</span>,
+<span class="ln">05</span>    <span class="str">"Retrofit"</span>, <span class="str">"MVVM"</span>
+<span class="ln">06</span>  };
+<span class="ln">07</span>  <span class="fn">build</span>(screen, api, review);
+<span class="ln">08</span>}</pre>
+                <div class="laptop-status"><span>● foundations built</span><span>screen → API</span></div>
+              </div>
+            </div>
+            <div class="laptop-base" aria-hidden="true"><span></span></div>
           </aside>
         </article>
       </div>
